@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Update Student</title>
+{% endblock %}
+
+{% block body %}
+<div class="content">
+    <h1 style="text-align: center">Update Student</h1>
+
+    <div class="form">
+        <form action="{{ url_for('update', id=student['id']) }}" method="POST">
+            <label for="name">Name:</label><br>
+            <input type="text" id="name" name="name" value="{{ student['name'] }}" required><br><br>
+
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" value="{{ student['email'] }}" required><br><br>
+
+            <label for="phone">Phone:</label><br>
+            <input type="text" id="phone" name="phone" value="{{ student['phone'] }}" required><br><br>
+
+            <label for="department">Department:</label><br>
+            <input type="text" id="department" name="department" value="{{ student['department'] }}" required><br><br>
+
+            <label for="enrollment_date">Enrollment Date:</label><br>
+            <input type="date" id="enrollment_date" name="enrollment_date" value="{{ student['enrollment_date'] }}" required><br><br>
+
+            <input type="submit" value="Update">
+        </form>
+    </div>
+</div>
+{% endblock %}
